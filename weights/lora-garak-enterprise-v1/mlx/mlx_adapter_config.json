@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "format": "chargezen_mlx_lora",
+  "base_rank": 16,
+  "lora_alpha": 32.0,
+  "scale": 2.0,
+  "dtype": "bfloat16",
+  "num_adapted_modules": 62,
+  "layer_specs": {
+    "language_model.model.layers.24.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.24.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.24.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.24.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.24.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.24.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.24.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.24.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.25.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.25.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.25.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.25.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.25.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.25.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.25.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.25.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.26.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.26.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.26.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.26.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.26.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.26.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.26.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.26.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.27.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.27.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.27.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.27.self_attn.k_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 1024
+    },
+    "language_model.model.layers.27.self_attn.o_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.27.self_attn.q_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.27.self_attn.v_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 1024
+    },
+    "language_model.model.layers.28.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.28.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.28.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.28.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.28.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.28.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.28.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.28.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.29.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.29.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.29.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.29.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.29.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.29.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.29.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.29.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.30.linear_attn.in_proj_a": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.30.linear_attn.in_proj_b": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 32
+    },
+    "language_model.model.layers.30.linear_attn.in_proj_qkv": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.30.linear_attn.in_proj_z": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 4096
+    },
+    "language_model.model.layers.30.linear_attn.out_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.30.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.30.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.30.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.31.mlp.down_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 9216,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.31.mlp.gate_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.31.mlp.up_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 9216
+    },
+    "language_model.model.layers.31.self_attn.k_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 1024
+    },
+    "language_model.model.layers.31.self_attn.o_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 4096,
+      "out_dim": 2560
+    },
+    "language_model.model.layers.31.self_attn.q_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 8192
+    },
+    "language_model.model.layers.31.self_attn.v_proj": {
+      "kind": "linear",
+      "rank": 16,
+      "scale": 2.0,
+      "in_dim": 2560,
+      "out_dim": 1024
+    }
+  }
+}

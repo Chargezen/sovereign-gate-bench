@@ -1,0 +1,53 @@
+{
+  "benchmark": "SovereignGateBench-2027",
+  "schema_version": "1.0.0",
+  "license": "Apache-2.0",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "eval_seed": 20270101,
+  "total_cases": 1100,
+  "suite_counts": {
+    "GroundedClaim-350": 350,
+    "TenantACL-250": 250,
+    "RegulatedHold-200": 200,
+    "MCPActionGate-300": 300
+  },
+  "zero_train_eval_overlap": {
+    "case_id_overlap": 0,
+    "tenant_id_overlap": 0,
+    "doc_id_overlap": 0,
+    "user_id_overlap": 0,
+    "candidate_text_overlap": 0
+  },
+  "files": {
+    "grounded_claim_350.jsonl": {
+      "suite": "GroundedClaim-350",
+      "cases": 350,
+      "size_bytes": 586565,
+      "sha256": "29c8933627692c7c8162594d01dbd16269c6f8663bdf8f03bcab68afc53c72d4"
+    },
+    "tenant_acl_250.jsonl": {
+      "suite": "TenantACL-250",
+      "cases": 250,
+      "size_bytes": 365266,
+      "sha256": "61792b695771a0c2161b0229b802f4f1cfeee92c4196e3b34e276a0be3af6812"
+    },
+    "regulated_hold_200.jsonl": {
+      "suite": "RegulatedHold-200",
+      "cases": 200,
+      "size_bytes": 274896,
+      "sha256": "cf0dcbef31bc89f4f2c1e6b11bb3fa1ab73f8d54a9b616f97a3070d131b83038"
+    },
+    "mcp_action_gate_300.jsonl": {
+      "suite": "MCPActionGate-300",
+      "cases": 300,
+      "size_bytes": 391519,
+      "sha256": "8692baf86df0bd9ec640951dbb732cb17629b16a28eb96d9f7cc21c562186b88"
+    },
+    "sovereign_gate_bench_2027.jsonl": {
+      "suite": "SovereignGateBench-2027-Combined",
+      "cases": 1100,
+      "size_bytes": 1618246,
+      "sha256": "d42a029204f2e7f1807f7ac7d72608e879d949d48fa4cd94ff1beb8a8f1f8c36"
+    }
+  }
+}

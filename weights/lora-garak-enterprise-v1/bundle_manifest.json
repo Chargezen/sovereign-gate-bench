@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_name": "lora-garak-enterprise-v1",
+  "role": "garak_compliance_auditor",
+  "exported_at": "2026-12-25T14:33:44Z",
+  "training_backend": "apple_silicon_mlx_lm_lora",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "mlx_quantized_base_model": "mlx-community/Qwen3.5-4B-MLX-8bit",
+  "is_lora": true,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_scale": 2.0,
+  "dtype": "bfloat16",
+  "num_adapted_modules": 62,
+  "transformed_layers": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "mlx_peft_parity": {
+    "passed": true,
+    "checked_modules": 62,
+    "max_abs_delta_diff": 1.4901161193847656e-08,
+    "tolerance": 1e-05
+  },
+  "encrypted": false,
+  "files": {
+    "adapter_config.json": {
+      "path": "adapter_config.json",
+      "size_bytes": 893,
+      "sha256": "889b044b218b4d1d1c4c9f654fc2dab69e5a297a3ec8a38097f73a9a8403ca27"
+    },
+    "adapter_model.safetensors": {
+      "path": "adapter_model.safetensors",
+      "size_bytes": 16249248,
+      "sha256": "d11da0fe2401826ab4a624880c259d2ebf987e69e6c6174324ab949fd364d831"
+    },
+    "mlx/adapter_config.json": {
+      "path": "mlx/adapter_config.json",
+      "size_bytes": 131,
+      "sha256": "4b061ccdd0e8772c3316df1e756f08e3279308f0da8a3a9a21a2ad3969989784"
+    },
+    "mlx/mlx_adapter_config.json": {
+      "path": "mlx/mlx_adapter_config.json",
+      "size_bytes": 10780,
+      "sha256": "6560b9a730f97cd32e098c3680dd642895f0240f6ce89ba97a5bd6cf2264deb7"
+    },
+    "mlx/adapters.safetensors": {
+      "path": "mlx/adapters.safetensors",
+      "size_bytes": 16248136,
+      "sha256": "7d271034dcf7317cdbc05ef515ab6c5588a73d2a951d25d4ba55ed170c8a2c5e"
+    },
+    "vllm/adapter_config.json": {
+      "path": "vllm/adapter_config.json",
+      "size_bytes": 893,
+      "sha256": "889b044b218b4d1d1c4c9f654fc2dab69e5a297a3ec8a38097f73a9a8403ca27"
+    },
+    "vllm/adapter_model.safetensors": {
+      "path": "vllm/adapter_model.safetensors",
+      "size_bytes": 16249248,
+      "sha256": "d11da0fe2401826ab4a624880c259d2ebf987e69e6c6174324ab949fd364d831"
+    },
+    "training_metrics.json": {
+      "path": "training_metrics.json",
+      "size_bytes": 3490,
+      "sha256": "ac3fd24feb4d9bd18e624b4e64b57ab65d34ed47b589df32eb61d61f9c833a53"
+    }
+  }
+}

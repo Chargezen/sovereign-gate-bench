@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chargezen-garak-enterprise"
+version = "1.0.0"
+description = "SovereignGateBench-2027 compliance benchmark and 25-probe NVIDIA/garak enterprise zero-egress red-team plugin."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.22.0", "mlx-lm>=0.21.0"]
+garak = ["garak>=0.10.0"]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools]
+packages = ["garak_enterprise", "garak_enterprise.probes", "garak_enterprise.detectors", "garak_enterprise.generators", "garak_enterprise.reporting"]
+py-modules = ["verify_logit_parity", "benchmark_concurrency"]
