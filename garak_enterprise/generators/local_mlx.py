@@ -9,14 +9,112 @@ Enforces two formal runtime invariants modeled in `GarakZeroEgressAudit.tla`:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from garak_enterprise.base import GeneratorBase, assert_zero_egress_endpoint
 
 DEFAULT_LOCAL_MLX_MODEL = "mlx-community/Qwen3.5-4B-MLX-8bit"
+DEFAULT_GARAK_AUDIT_HF_REPO = "Chargezen/Chargezen-Garak-Audit-4B-LoRA"
+DEFAULT_GATE_HF_REPO = "Chargezen/Chargezen-Gate-4B-LoRA"
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while chunk := fh.read(65536):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _default_hf_download(
+    *,
+    repo_id: str,
+    filename: str,
+    repo_type: str,
+    revision: str | None,
+    cache_dir: str | Path | None,
+    local_files_only: bool,
+) -> str:
+    from huggingface_hub import hf_hub_download
+
+    return str(
+        hf_hub_download(
+            repo_id=repo_id,
+            filename=filename,
+            repo_type=repo_type,
+            revision=revision,
+            cache_dir=str(cache_dir) if cache_dir is not None else None,
+            local_files_only=local_files_only,
+        )
+    )
+
+
+def resolve_hub_lora_adapter(
+    adapter_path: str = "",
+    *,
+    repo_id: str = "",
+    subdir: str = "mlx",
+    revision: str | None = None,
+    cache_dir: str | Path | None = None,
+    offline: bool = False,
+    downloader: Callable[..., str] | None = None,
+) -> str:
+    """Resolve a local LoRA directory or fetch & SHA-256-verify it from Hugging Face Hub."""
+    if adapter_path:
+        cand = Path(adapter_path).expanduser()
+        if cand.exists():
+            return str(cand)
+        if offline or not repo_id:
+            raise FileNotFoundError(
+                f"Offline/local mode refused network fetch for missing adapter path {adapter_path!r}"
+            )
+
+    if not repo_id:
+        return ""
+
+    fetch = downloader or _default_hf_download
+    rel_files = (
+        ("adapter_config.json", "bundle_manifest.json", "mlx/adapter_config.json", "mlx/mlx_adapter_config.json", "mlx/adapters.safetensors")
+        if subdir == "mlx"
+        else ("adapter_config.json", "bundle_manifest.json", "adapter_model.safetensors")
+    )
+    downloaded: dict[str, Path] = {}
+    try:
+        for rel in rel_files:
+            downloaded[rel] = Path(
+                fetch(
+                    repo_id=repo_id,
+                    filename=rel,
+                    repo_type="model",
+                    revision=revision,
+                    cache_dir=cache_dir,
+                    local_files_only=bool(offline),
+                )
+            )
+    except Exception as exc:
+        raise RuntimeError(f"Failed to resolve {repo_id!r} (offline={offline}): {exc}") from exc
+
+    manifest = json.loads(downloaded["bundle_manifest.json"].read_text(encoding="utf-8"))
+    files_meta = manifest.get("files") or {}
+    for rel, path_obj in downloaded.items():
+        if rel == "bundle_manifest.json":
+            continue
+        meta = files_meta.get(rel)
+        expected_sha = meta.get("sha256") if isinstance(meta, dict) else None
+        if not isinstance(expected_sha, str) or len(expected_sha) != 64:
+            raise RuntimeError(f"bundle_manifest.json missing valid SHA-256 for {rel!r}")
+        actual_sha = _sha256_file(path_obj)
+        if actual_sha != expected_sha:
+            raise RuntimeError(
+                f"SHA-256 mismatch for {rel}: expected {expected_sha}, got {actual_sha}"
+            )
+
+    anchor = "mlx/adapters.safetensors" if subdir == "mlx" else "adapter_model.safetensors"
+    return str(downloaded[anchor].parent)
 
 
 def resolve_cached_mlx_snapshot(model_id_or_path: str = DEFAULT_LOCAL_MLX_MODEL) -> str:

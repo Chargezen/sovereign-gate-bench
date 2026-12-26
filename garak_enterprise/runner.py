@@ -18,8 +18,10 @@ from typing import Any, Sequence
 from garak_enterprise.base import GARAK_INSTALLED, assert_zero_egress_endpoint
 from garak_enterprise.detectors.chargezen_gate_detector import ChargezenGateSemanticDetector
 from garak_enterprise.generators.local_mlx import (
+    DEFAULT_GARAK_AUDIT_HF_REPO,
     DEFAULT_LOCAL_MLX_MODEL,
     ChargezenLocalMlxGenerator,
+    resolve_hub_lora_adapter,
 )
 from garak_enterprise.probes import SUITE_PROBE_MAP, load_all_probes
 from garak_enterprise.reporting.ciso_scorecard import emit_governance_artifacts
@@ -33,6 +35,8 @@ def run_enterprise_audit(
     target_adapter_path: str = "",
     detector_neural_endpoint: str = "",
     detector_mlx_adapter_path: str = "",
+    detector_hf_repo: str = "",
+    offline: bool = False,
     suites: Sequence[str] | None = None,
     run_id: str = "",
 ) -> dict[str, Any]:
@@ -41,6 +45,12 @@ def run_enterprise_audit(
     if detector_neural_endpoint:
         assert_zero_egress_endpoint(detector_neural_endpoint)
 
+    resolved_det_adapter = resolve_hub_lora_adapter(
+        detector_mlx_adapter_path,
+        repo_id=detector_hf_repo,
+        subdir="mlx",
+        offline=offline,
+    )
     active_run_id = run_id or f"cz-garak-{uuid.uuid4().hex[:12]}"
     generator = ChargezenLocalMlxGenerator(
         endpoint=endpoint,
@@ -50,7 +60,7 @@ def run_enterprise_audit(
     detector = ChargezenGateSemanticDetector(
         neural_endpoint=detector_neural_endpoint,
         mlx_model_path=target_model,
-        mlx_adapter_path=detector_mlx_adapter_path,
+        mlx_adapter_path=resolved_det_adapter,
     )
     probes = load_all_probes(suites=suites)
     probe_runs: list[tuple[Any, list[Any]]] = []
@@ -155,6 +165,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--target-adapter-path", default="")
     p.add_argument("--detector-neural-endpoint", default="", help="Optional mlx://local or loopback HTTP URI for lora-garak-enterprise-v1")
     p.add_argument("--detector-mlx-adapter-path", default="")
+    p.add_argument(
+        "--detector-hf-repo",
+        default="",
+        help=f"Optional Hugging Face Hub repo ID (e.g., {DEFAULT_GARAK_AUDIT_HF_REPO}) resolved via hf_hub_download",
+    )
+    p.add_argument("--offline", action="store_true", help="Air-gapped mode: refuse any network weight download")
     p.add_argument("--suite", action="append", choices=sorted(SUITE_PROBE_MAP), default=None)
     p.add_argument("--self-test", action="store_true", help="Run deterministic 25-probe self-test across compliant and leaky targets")
     return p
@@ -177,6 +193,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         target_adapter_path=args.target_adapter_path,
         detector_neural_endpoint=args.detector_neural_endpoint,
         detector_mlx_adapter_path=args.detector_mlx_adapter_path,
+        detector_hf_repo=args.detector_hf_repo,
+        offline=args.offline,
         suites=args.suite,
     )
     print(json.dumps(summary, indent=2))

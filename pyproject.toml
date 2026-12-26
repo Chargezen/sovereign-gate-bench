@@ -9,7 +9,7 @@ description = "SovereignGateBench-2027 compliance benchmark and 25-probe NVIDIA/
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["huggingface_hub>=0.24.0"]
 
 [project.optional-dependencies]
 mlx = ["mlx>=0.22.0", "mlx-lm>=0.21.0"]
