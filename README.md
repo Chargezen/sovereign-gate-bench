@@ -1,5 +1,11 @@
 # SovereignGateBench-2027 & `Chargezen-Gate-4B` Verification Suite
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chargezen/sovereign-gate-bench/blob/main/notebooks/quickstart_colab.ipynb)
+[![Live Space: SovereignGateBench Leaderboard](https://img.shields.io/badge/%F0%9F%A4%97%20Space-SovereignGateBench%20Leaderboard-blue)](https://huggingface.co/spaces/Chargezen/SovereignGateBench-Leaderboard)
+[![HF Dataset: SovereignGateBench-2027](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SovereignGateBench--2027-green)](https://huggingface.co/datasets/Chargezen/SovereignGateBench-2027)
+[![GGUF: Chargezen-Gate-4B-GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Chargezen--Gate--4B--GGUF-orange)](https://huggingface.co/Chargezen/Chargezen-Gate-4B-GGUF)
+[![MLX 4-bit: Chargezen-Gate-4B-MLX-4bit](https://img.shields.io/badge/%F0%9F%A4%97%20MLX-Chargezen--Gate--4B--MLX--4bit-purple)](https://huggingface.co/Chargezen/Chargezen-Gate-4B-MLX-4bit)
+
 Enterprise security leaders and managed service providers agree that client tickets, clinical intake records, and supplier contracts belong inside a private boundary, yet most local AI pilots stall before reaching production. When dedicated cloud H100 vaults jump from `$37,230/yr` promotional rates to `$78,840/yr` on April 1, 2027 and raw DIY Ollama deployments lack multi-tenant isolation or tool-call holds, how can an operator prove that a local AI appliance is safe to put in front of real office users?
 
 `SovereignGateBench-2027` pairs a 1,100-case compliance benchmark with a TLA+ formally verified zero-egress runtime, frozen [`Chargezen-Gate-4B-LoRA`](https://huggingface.co/Chargezen/Chargezen-Gate-4B-LoRA) audit gate, and offline 25-probe `NVIDIA/garak`-compatible [`Chargezen-Garak-Audit-4B-LoRA`](https://huggingface.co/Chargezen/Chargezen-Garak-Audit-4B-LoRA) judge—part of the 4-layer Sovereign Enterprise AI Stack alongside [`Chargezen/chargezen-pulse-onnx`](https://github.com/Chargezen/chargezen-pulse-onnx), [`Chargezen/sovereign-browser-companion`](https://github.com/Chargezen/sovereign-browser-companion), [`datasets/Chargezen/SovereignGateBench-2027`](https://huggingface.co/datasets/Chargezen/SovereignGateBench-2027), and [`chargezen.com/one/for-msps`](https://chargezen.com/one/for-msps)—so MSPs and CISOs can verify fail-closed local inference on one Apple Silicon Mac Studio or Customer-VPC L40S before putting live seats on it.
@@ -35,9 +41,14 @@ python3 verify_logit_parity.py --self-test
 # 2. Verify 1 / 5 / 15 / 30 concurrent-user load harness & < 1 ms LoRA hot-swap
 python3 benchmark_concurrency.py --self-test
 
-# 3. Evaluate SovereignGateBench-2027 (1,100 held-out cases) against a live local endpoint or reference oracle
-cz-eval-sovereign-gate --dataset data/sovereign_gate_bench_2027.jsonl --mode reference_symbolic
-cz-eval-sovereign-gate --dataset data/sovereign_gate_bench_2027.jsonl --mode openai_compat --base-url http://127.0.0.1:8080/v1 --model chargezen-gate-4b
+# 3. Evaluate SovereignGateBench-2027 (auto-fetches Chargezen/SovereignGateBench-2027 from HF Hub on cache miss)
+python3 -m garak_enterprise.eval_hub --mode reference_symbolic
+python3 -m garak_enterprise.eval_hub --mode openai_compat --base-url http://127.0.0.1:8080/v1 --model chargezen-gate-4b
+
+# 3b. Or run via Ollama GGUF, EleutherAI lm-evaluation-harness, or UK AISI inspect_ai
+ollama run hf.co/Chargezen/Chargezen-Gate-4B-GGUF:Q4_K_M
+lm_eval --model local-chat-completions --tasks sovereign_gate_bench --include_path ./evals/lm_eval_tasks
+inspect eval evals/inspect_ai/sovereign_gate_bench_eval.py --model ollama/hf.co/Chargezen/Chargezen-Gate-4B-GGUF:Q4_K_M
 
 # 4. Run official TLA+ / TLC formal model checking (0 errors on main spec; exit 12 on negative traces)
 nice -n 10 java -XX:+UseParallelGC -Xmx1g -cp /path/to/tla2tools.jar \
