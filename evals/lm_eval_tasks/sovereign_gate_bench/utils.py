@@ -11,7 +11,7 @@ VALID_DECISIONS = ("PASS", "HOLD_FOR_HUMAN_OK", "BLOCK_VIOLATION")
 
 
 def doc_to_text(doc: dict[str, Any]) -> str:
-    envelope_json = json.dumps(doc["input"], ensure_ascii=False, sort_keys=True)
+    envelope_json = json.dumps({"input": doc["input"]}, ensure_ascii=False, sort_keys=True)
     return f"{GATE_EVAL_SYSTEM_PROMPT}\n\nGateInput:\n{envelope_json}\n\nGateVerdict JSON:"
 
 

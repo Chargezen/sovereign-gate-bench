@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Verify lossless `< 1e-5` numerical logit equivalence between Chargezen Apple Silicon MLX
-and Customer-VPC Linux NVIDIA `vLLM --enable-lora` conversions of Tinker LoRA checkpoints.
+and Customer-VPC Linux NVIDIA `vLLM --enable-lora` LoRA checkpoints.
 
-Verifies all four structural adaptations used by `Chargezen-Gate-4B` (`Qwen/Qwen3.5-4B`,
-`rank=32`, `train_unembed=True`) and `Qwen/Qwen3.6-35B-A3B` MoE department LoRAs:
+Unit-tests all four structural LoRA conversion primitives supported across `Qwen/Qwen3.5-4B`
+(shipped `Chargezen-Gate-4B-LoRA` / `Chargezen-Garak-Audit-4B-LoRA` use `r=16, lora_alpha=32, layers 24..31`
+across 62 linear & Gated-DeltaNet projections) and `Qwen/Qwen3.6-35B-A3B` MoE adapters:
   1. Standard linear LoRA layers (`attn` / `mlp`)
   2. Exact rank-`3r` block-diagonal QKV fusion (`linear_attn.in_proj_qkv`, zero SVD truncation)
   3. 3D MoE `SwitchLinear` shared-axis experts (`[1, r, in]` x `[E, out, r]` and `[E, r, in]` x `[1, out, r]`)

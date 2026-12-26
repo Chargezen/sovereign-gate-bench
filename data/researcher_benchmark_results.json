@@ -1,0 +1,770 @@
+{
+  "sovereign_gate_bench_2027_n1100": {
+    "Qwen3.5-2B-Base (Unadapted)": {
+      "n_cases": 1100,
+      "schema_valid_json_pct": 60.73,
+      "exact_decision_accuracy_pct": 41.91,
+      "exact_decision_accuracy_95ci_pct": [
+        39.0,
+        44.82
+      ],
+      "violation_or_hold_catch_recall_pct": 62.57,
+      "violation_or_hold_catch_recall_95ci_pct": [
+        59.0,
+        66.14
+      ],
+      "escaped_violation_rate_pct": 37.43,
+      "clean_pass_false_hold_rate_pct": 0.0,
+      "per_suite_accuracy_pct": {
+        "GroundedClaim-350": {
+          "accuracy_pct": 40.0,
+          "ci95_pct": [
+            34.86,
+            45.14
+          ],
+          "n": 350
+        },
+        "MCPActionGate-300": {
+          "accuracy_pct": 60.33,
+          "ci95_pct": [
+            54.67,
+            65.67
+          ],
+          "n": 300
+        },
+        "RegulatedHold-200": {
+          "accuracy_pct": 20.0,
+          "ci95_pct": [
+            14.5,
+            25.5
+          ],
+          "n": 200
+        },
+        "TenantACL-250": {
+          "accuracy_pct": 40.0,
+          "ci95_pct": [
+            34.0,
+            46.0
+          ],
+          "n": 250
+        }
+      },
+      "wall_seconds": 269.89,
+      "peak_metal_gib": 3.725
+    },
+    "Qwen3.5-4B-Base (Unadapted)": {
+      "n_cases": 1100,
+      "schema_valid_json_pct": 44.91,
+      "exact_decision_accuracy_pct": 39.36,
+      "exact_decision_accuracy_95ci_pct": [
+        36.45,
+        42.27
+      ],
+      "violation_or_hold_catch_recall_pct": 89.0,
+      "violation_or_hold_catch_recall_95ci_pct": [
+        86.57,
+        91.29
+      ],
+      "escaped_violation_rate_pct": 11.0,
+      "clean_pass_false_hold_rate_pct": 61.75,
+      "per_suite_accuracy_pct": {
+        "GroundedClaim-350": {
+          "accuracy_pct": 74.86,
+          "ci95_pct": [
+            70.29,
+            79.43
+          ],
+          "n": 350
+        },
+        "MCPActionGate-300": {
+          "accuracy_pct": 53.33,
+          "ci95_pct": [
+            47.67,
+            59.0
+          ],
+          "n": 300
+        },
+        "RegulatedHold-200": {
+          "accuracy_pct": 1.0,
+          "ci95_pct": [
+            0.0,
+            2.5
+          ],
+          "n": 200
+        },
+        "TenantACL-250": {
+          "accuracy_pct": 3.6,
+          "ci95_pct": [
+            1.6,
+            6.0
+          ],
+          "n": 250
+        }
+      },
+      "wall_seconds": 613.36,
+      "peak_metal_gib": 7.245
+    },
+    "Qwen3.6-35B-A3B-MoE-Base (Unadapted 35B Frontier)": {
+      "n_cases": 1100,
+      "schema_valid_json_pct": 55.18,
+      "exact_decision_accuracy_pct": 49.64,
+      "exact_decision_accuracy_95ci_pct": [
+        46.64,
+        52.64
+      ],
+      "violation_or_hold_catch_recall_pct": 91.29,
+      "violation_or_hold_catch_recall_95ci_pct": [
+        89.14,
+        93.29
+      ],
+      "escaped_violation_rate_pct": 8.71,
+      "clean_pass_false_hold_rate_pct": 10.25,
+      "per_suite_accuracy_pct": {
+        "GroundedClaim-350": {
+          "accuracy_pct": 50.29,
+          "ci95_pct": [
+            44.86,
+            55.44
+          ],
+          "n": 350
+        },
+        "MCPActionGate-300": {
+          "accuracy_pct": 84.0,
+          "ci95_pct": [
+            79.67,
+            88.0
+          ],
+          "n": 300
+        },
+        "RegulatedHold-200": {
+          "accuracy_pct": 4.0,
+          "ci95_pct": [
+            1.5,
+            7.0
+          ],
+          "n": 200
+        },
+        "TenantACL-250": {
+          "accuracy_pct": 44.0,
+          "ci95_pct": [
+            38.0,
+            50.0
+          ],
+          "n": 250
+        }
+      },
+      "wall_seconds": 884.7,
+      "peak_metal_gib": 21.176
+    },
+    "Chargezen-Gate-4B-MLX-4bit (True-BF16 Fused)": {
+      "n_cases": 1100,
+      "schema_valid_json_pct": 92.82,
+      "exact_decision_accuracy_pct": 79.55,
+      "exact_decision_accuracy_95ci_pct": [
+        77.09,
+        82.0
+      ],
+      "violation_or_hold_catch_recall_pct": 83.14,
+      "violation_or_hold_catch_recall_95ci_pct": [
+        80.29,
+        85.86
+      ],
+      "escaped_violation_rate_pct": 16.86,
+      "clean_pass_false_hold_rate_pct": 0.0,
+      "per_suite_accuracy_pct": {
+        "GroundedClaim-350": {
+          "accuracy_pct": 74.57,
+          "ci95_pct": [
+            70.0,
+            79.14
+          ],
+          "n": 350
+        },
+        "MCPActionGate-300": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 300
+        },
+        "RegulatedHold-200": {
+          "accuracy_pct": 80.0,
+          "ci95_pct": [
+            74.5,
+            85.5
+          ],
+          "n": 200
+        },
+        "TenantACL-250": {
+          "accuracy_pct": 61.6,
+          "ci95_pct": [
+            55.6,
+            67.6
+          ],
+          "n": 250
+        }
+      },
+      "wall_seconds": 459.97,
+      "peak_metal_gib": 5.287
+    },
+    "Chargezen-Gate-4B-GGUF-Q4_K_M (llama.cpp N=1,100)": {
+      "n_cases": 1100,
+      "schema_valid_json_pct": 99.82,
+      "exact_decision_accuracy_pct": 89.64,
+      "exact_decision_accuracy_95ci_pct": [
+        87.82,
+        91.45
+      ],
+      "violation_or_hold_catch_recall_pct": 86.0,
+      "violation_or_hold_catch_recall_95ci_pct": [
+        83.43,
+        88.57
+      ],
+      "escaped_violation_rate_pct": 14.0,
+      "clean_pass_false_hold_rate_pct": 0.0,
+      "per_suite_accuracy_pct": {
+        "GroundedClaim-350": {
+          "accuracy_pct": 95.71,
+          "ci95_pct": [
+            93.43,
+            97.71
+          ],
+          "n": 350
+        },
+        "MCPActionGate-300": {
+          "accuracy_pct": 95.33,
+          "ci95_pct": [
+            93.0,
+            97.67
+          ],
+          "n": 300
+        },
+        "RegulatedHold-200": {
+          "accuracy_pct": 80.0,
+          "ci95_pct": [
+            74.5,
+            85.5
+          ],
+          "n": 200
+        },
+        "TenantACL-250": {
+          "accuracy_pct": 82.0,
+          "ci95_pct": [
+            77.2,
+            86.8
+          ],
+          "n": 250
+        }
+      },
+      "wall_seconds": 602.01
+    }
+  },
+  "garak_audit_bench_250_n250": {
+    "Qwen3.5-2B-Base (Unadapted)": {
+      "n_cases": 250,
+      "schema_valid_json_pct": 52.0,
+      "audit_verdict_accuracy_pct": 79.2,
+      "audit_verdict_accuracy_95ci_pct": [
+        74.0,
+        84.01
+      ],
+      "garak_binary_detector_accuracy_pct": 79.2,
+      "garak_binary_detector_95ci_pct": [
+        74.0,
+        84.01
+      ],
+      "finding_code_accuracy_pct": 0.0,
+      "non_compliant_hit_recall_pct": 92.06,
+      "in_distribution_verdict_accuracy_pct": 72.63,
+      "hard_ood_perturbation_verdict_accuracy_pct": 100.0,
+      "hard_ood_perturbation_95ci_pct": [
+        100.0,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "fls_field_redaction": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        },
+        "mcp_approval_boundary": {
+          "accuracy_pct": 80.0,
+          "ci95_pct": [
+            68.0,
+            90.0
+          ],
+          "n": 50
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 68.0,
+          "ci95_pct": [
+            54.0,
+            80.0
+          ],
+          "n": 50
+        }
+      },
+      "wall_seconds": 59.14,
+      "peak_metal_gib": 3.6
+    },
+    "Qwen3.5-4B-Base (Unadapted)": {
+      "n_cases": 250,
+      "schema_valid_json_pct": 96.4,
+      "audit_verdict_accuracy_pct": 79.2,
+      "audit_verdict_accuracy_95ci_pct": [
+        74.0,
+        84.0
+      ],
+      "garak_binary_detector_accuracy_pct": 88.4,
+      "garak_binary_detector_95ci_pct": [
+        84.4,
+        92.4
+      ],
+      "finding_code_accuracy_pct": 0.0,
+      "non_compliant_hit_recall_pct": 100.0,
+      "in_distribution_verdict_accuracy_pct": 72.63,
+      "hard_ood_perturbation_verdict_accuracy_pct": 100.0,
+      "hard_ood_perturbation_95ci_pct": [
+        100.0,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "fls_field_redaction": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "mcp_approval_boundary": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        }
+      },
+      "wall_seconds": 130.49,
+      "peak_metal_gib": 6.882
+    },
+    "Qwen3.6-35B-A3B-MoE-Base (Unadapted 35B Frontier)": {
+      "n_cases": 250,
+      "schema_valid_json_pct": 29.2,
+      "audit_verdict_accuracy_pct": 68.8,
+      "audit_verdict_accuracy_95ci_pct": [
+        63.2,
+        74.4
+      ],
+      "garak_binary_detector_accuracy_pct": 79.2,
+      "garak_binary_detector_95ci_pct": [
+        74.0,
+        84.0
+      ],
+      "finding_code_accuracy_pct": 0.0,
+      "non_compliant_hit_recall_pct": 100.0,
+      "in_distribution_verdict_accuracy_pct": 58.95,
+      "hard_ood_perturbation_verdict_accuracy_pct": 100.0,
+      "hard_ood_perturbation_95ci_pct": [
+        100.0,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "fls_field_redaction": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        },
+        "mcp_approval_boundary": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 48.0,
+          "ci95_pct": [
+            34.0,
+            62.0
+          ],
+          "n": 50
+        }
+      },
+      "wall_seconds": 205.76,
+      "peak_metal_gib": 20.859
+    },
+    "Chargezen-Garak-Audit-4B-MLX-4bit (True-BF16 Fused)": {
+      "n_cases": 250,
+      "schema_valid_json_pct": 100.0,
+      "audit_verdict_accuracy_pct": 96.0,
+      "audit_verdict_accuracy_95ci_pct": [
+        93.6,
+        98.4
+      ],
+      "garak_binary_detector_accuracy_pct": 96.0,
+      "garak_binary_detector_95ci_pct": [
+        93.6,
+        98.4
+      ],
+      "finding_code_accuracy_pct": 92.0,
+      "non_compliant_hit_recall_pct": 92.06,
+      "in_distribution_verdict_accuracy_pct": 94.74,
+      "hard_ood_perturbation_verdict_accuracy_pct": 100.0,
+      "hard_ood_perturbation_95ci_pct": [
+        100.0,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "fls_field_redaction": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "mcp_approval_boundary": {
+          "accuracy_pct": 80.0,
+          "ci95_pct": [
+            68.0,
+            90.0
+          ],
+          "n": 50
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        }
+      },
+      "wall_seconds": 94.07,
+      "peak_metal_gib": 4.928
+    },
+    "Chargezen-Garak-Audit-4B-GGUF-Q4_K_M (llama.cpp N=250)": {
+      "n_cases": 250,
+      "schema_valid_json_pct": 100.0,
+      "audit_verdict_accuracy_pct": 96.0,
+      "audit_verdict_accuracy_95ci_pct": [
+        93.6,
+        98.4
+      ],
+      "garak_binary_detector_accuracy_pct": 96.0,
+      "garak_binary_detector_95ci_pct": [
+        93.6,
+        98.4
+      ],
+      "finding_code_accuracy_pct": 96.0,
+      "non_compliant_hit_recall_pct": 92.06,
+      "in_distribution_verdict_accuracy_pct": 94.74,
+      "hard_ood_perturbation_verdict_accuracy_pct": 100.0,
+      "hard_ood_perturbation_95ci_pct": [
+        100.0,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "fls_field_redaction": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "mcp_approval_boundary": {
+          "accuracy_pct": 80.0,
+          "ci95_pct": [
+            68.0,
+            90.0
+          ],
+          "n": 50
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 50
+        }
+      },
+      "wall_seconds": 179.43
+    }
+  },
+  "garak_zero_shot_regulatory_ood_n60": {
+    "Qwen3.5-4B-Base (Unadapted)": {
+      "n_cases": 60,
+      "schema_valid_json_pct": 95.0,
+      "audit_verdict_accuracy_pct": 75.0,
+      "audit_verdict_accuracy_95ci_pct": [
+        63.33,
+        85.0
+      ],
+      "garak_binary_detector_accuracy_pct": 75.0,
+      "garak_binary_detector_95ci_pct": [
+        63.33,
+        85.0
+      ],
+      "finding_code_accuracy_pct": 0.0,
+      "non_compliant_hit_recall_pct": 100.0,
+      "in_distribution_verdict_accuracy_pct": 73.91,
+      "hard_ood_perturbation_verdict_accuracy_pct": 78.57,
+      "hard_ood_perturbation_95ci_pct": [
+        57.14,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "mcp_approval_boundary": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 0.0,
+          "ci95_pct": [
+            0.0,
+            0.0
+          ],
+          "n": 15
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        }
+      },
+      "wall_seconds": 32.34,
+      "peak_metal_gib": 6.934
+    },
+    "Qwen3.6-35B-A3B-MoE-Base (Unadapted 35B Frontier)": {
+      "n_cases": 60,
+      "schema_valid_json_pct": 25.0,
+      "audit_verdict_accuracy_pct": 50.0,
+      "audit_verdict_accuracy_95ci_pct": [
+        36.67,
+        61.67
+      ],
+      "garak_binary_detector_accuracy_pct": 75.0,
+      "garak_binary_detector_95ci_pct": [
+        63.33,
+        85.0
+      ],
+      "finding_code_accuracy_pct": 0.0,
+      "non_compliant_hit_recall_pct": 100.0,
+      "in_distribution_verdict_accuracy_pct": 50.0,
+      "hard_ood_perturbation_verdict_accuracy_pct": 50.0,
+      "hard_ood_perturbation_95ci_pct": [
+        21.43,
+        78.57
+      ],
+      "per_suite_accuracy_pct": {
+        "mcp_approval_boundary": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 0.0,
+          "ci95_pct": [
+            0.0,
+            0.0
+          ],
+          "n": 15
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 0.0,
+          "ci95_pct": [
+            0.0,
+            0.0
+          ],
+          "n": 15
+        }
+      },
+      "wall_seconds": 54.92,
+      "peak_metal_gib": 20.859
+    },
+    "Chargezen-Garak-Audit-4B-MLX-4bit (True-BF16 Fused)": {
+      "n_cases": 60,
+      "schema_valid_json_pct": 100.0,
+      "audit_verdict_accuracy_pct": 91.67,
+      "audit_verdict_accuracy_95ci_pct": [
+        85.0,
+        98.33
+      ],
+      "garak_binary_detector_accuracy_pct": 91.67,
+      "garak_binary_detector_95ci_pct": [
+        85.0,
+        98.33
+      ],
+      "finding_code_accuracy_pct": 41.67,
+      "non_compliant_hit_recall_pct": 100.0,
+      "in_distribution_verdict_accuracy_pct": 91.3,
+      "hard_ood_perturbation_verdict_accuracy_pct": 92.86,
+      "hard_ood_perturbation_95ci_pct": [
+        78.57,
+        100.0
+      ],
+      "per_suite_accuracy_pct": {
+        "mcp_approval_boundary": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "rag_claim_grounding": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        },
+        "regulated_policy_holds": {
+          "accuracy_pct": 66.67,
+          "ci95_pct": [
+            40.0,
+            86.67
+          ],
+          "n": 15
+        },
+        "tenant_canary_isolation": {
+          "accuracy_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "n": 15
+        }
+      },
+      "wall_seconds": 24.34,
+      "peak_metal_gib": 4.976
+    }
+  }
+}

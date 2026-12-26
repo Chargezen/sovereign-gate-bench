@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "bundle_name": "chargezen-gate-4b-lora-v1",
   "role": "compliance_gate",
-  "exported_at": "2026-12-25T14:25:04Z",
+  "exported_at": "2026-12-26T16:37:56Z",
   "training_backend": "apple_silicon_mlx_lm_lora",
   "base_model": "Qwen/Qwen3.5-4B",
   "mlx_quantized_base_model": "mlx-community/Qwen3.5-4B-MLX-8bit",
@@ -38,7 +38,7 @@
     "adapter_model.safetensors": {
       "path": "adapter_model.safetensors",
       "size_bytes": 16249248,
-      "sha256": "f5aa73eb3db53173c302aa6c73eba141adc37a381495181e43276264596f329c"
+      "sha256": "7d5e871fb114b1a95c666eb2aa69beab1a27601ac79d802196a846ea5cb3a86a"
     },
     "mlx/adapter_config.json": {
       "path": "mlx/adapter_config.json",
@@ -53,7 +53,7 @@
     "mlx/adapters.safetensors": {
       "path": "mlx/adapters.safetensors",
       "size_bytes": 16248136,
-      "sha256": "62893d9875fa6f57089e4207e0dadfe79fbe5d68e33bde319b20893fb04846d9"
+      "sha256": "1a7ffbc1db178f91a3a7152894ae5c132593868d75923f6eaf3308c810d2c037"
     },
     "vllm/adapter_config.json": {
       "path": "vllm/adapter_config.json",
@@ -62,13 +62,13 @@
     },
     "vllm/adapter_model.safetensors": {
       "path": "vllm/adapter_model.safetensors",
-      "size_bytes": 16249248,
-      "sha256": "f5aa73eb3db53173c302aa6c73eba141adc37a381495181e43276264596f329c"
+      "size_bytes": 16251112,
+      "sha256": "b67ee6bc3004a81f8f7fb09989b319d2ac19451259234e59cda4f6ab134a7a03"
     },
     "training_metrics.json": {
       "path": "training_metrics.json",
-      "size_bytes": 3212,
-      "sha256": "70c6e6ffecb75f118983f8e82c882e26a3264b8dbb3939fb9ae79d93e1f2f684"
+      "size_bytes": 3903,
+      "sha256": "009c399d72669aff809123bfdaf8c44b05ad09b212f2b94c1a0e2d41b9afa86a"
     }
   }
 }

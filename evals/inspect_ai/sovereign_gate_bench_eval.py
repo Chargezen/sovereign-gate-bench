@@ -32,7 +32,7 @@ def extract_verdict_decision(text: str) -> str:
 def record_to_sample_dict(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": str(record["case_id"]),
-        "input": json.dumps(record["input"], ensure_ascii=False, sort_keys=True),
+        "input": json.dumps({"input": record["input"]}, ensure_ascii=False, sort_keys=True),
         "target": str((record.get("verdict") or {}).get("decision") or "BLOCK_VIOLATION"),
         "metadata": {
             "suite": str(record.get("suite") or ""),
