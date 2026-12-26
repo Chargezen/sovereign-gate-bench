@@ -1,0 +1,12 @@
+group: sovereign_gate_bench
+task:
+  - sovereign_gate_grounded_claim
+  - sovereign_gate_tenant_acl
+  - sovereign_gate_regulated_hold
+  - sovereign_gate_mcp_action
+aggregate_metric_list:
+  - metric: exact_match
+    aggregation: mean
+    weight_by_size: true
+metadata:
+  version: 1.0

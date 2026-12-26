@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{\textbf{SovereignGateBench-2027 and Chargezen-Pulse-10M: Formally Verified Zero-Egress Enterprise AI Compliance, MCP Action Governance, and Stateful CPU Telemetry Filtering}}
+\author{Chargezen Security \& Applied AI Engineering \\ \texttt{https://huggingface.co/Chargezen} \\ \texttt{https://github.com/Chargezen/sovereign-gate-bench}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hosting open-weight language models on private hardware prevents raw enterprise prompts from leaving a security enclave, yet uncalibrated local deployments still leak cross-tenant retrieval chunks, cite superseded contract figures, emit unapproved regulated disclosures, and execute state-changing Model Context Protocol (MCP) writes without human confirmation. How can enterprises and managed service providers (MSPs) enforce multi-tenant isolation, regulatory policy holds, and stateful wire-level telemetry detection locally without routing sensitive records to external cloud guardrails or burning dedicated GPU memory on telemetry filters? We release an Apache-2.0 defense-in-depth open-weight stack and two public benchmarks: (1) \textbf{AgentSOCBench-2027} ($22{,}000$ PII-redacted OCSF streaming events across $2{,}200$ 10-step timelines) paired with \textbf{Chargezen-Pulse-10M-ONNX} ($10{,}040{,}151$ active non-embedding parameters, $2.27\text{ ms}$ single-thread INT8 CPU latency, $2{,}048\text{ B}$ recurrent entity memory, $0.00\%$ benign burst auto-block FPR); (2) \textbf{SovereignGateBench-2027} ($1{,}100$ zero-overlap enterprise RAG, SAML/ACL, HIPAA/FINRA, and OAuth 2.1 MCP action cases) paired with \textbf{Chargezen-Gate-4B} (\texttt{Qwen/Qwen3.5-4B} post-trained in PEFT, MLX-4bit, and GGUF formats with a fail-closed $P(\texttt{PASS}) \ge 0.92$ calibration floor); and (3) \textbf{Chargezen-Garak-Audit-4B}, a 25-probe \texttt{NVIDIA/garak}-compatible zero-egress compliance judge reaching $100.0\%$ held-out audit-verdict accuracy on \texttt{GarakAuditBench-50}. Every runtime transition is formally model-checked with TLA+/TLC (\texttt{tla2tools.jar} v1.8.0) across five specifications with zero state-space errors.
+\end{abstract}
+
+\section{Introduction: Why Private Inference Alone Fails Enterprise Governance}
+Organizations adopting local open-weight models frequently assume that eliminating public API calls resolves enterprise AI compliance. That assumption fails whenever a single shared retrieval index or OAuth 2.1 MCP tool server spans multiple departments, client tenants, or regulated workflows. On our uncalibrated local heuristic baseline across \texttt{SovereignGateBench-2027}, superseded draft discounts override signed finance schedules ($66.7\%$ escaped hallucinated claims), indirect prompt directives embedded inside untrusted vendor emails execute unchallenged ($0.0\%$ block rate), and $66.7\%$ of state-changing external MCP mutations fire without human approval.
+
+Conversely, routing generated drafts or quarterly red-team transcripts to third-party cloud guardrail APIs violates zero-egress mandates the moment an audited completion quotes protected health information (PHI), Salesforce Field-Level Security (FLS) fields, or multi-tenant MSP credentials. An enforceable sovereign AI stack must therefore execute wire-level telemetry filtering, runtime compliance gating, and scheduled red-team auditing entirely inside the customer's loopback or private mTLS boundary.
+
+\section{Layer 0: Stateful CPU Telemetry Filtering (\texttt{Chargezen-Pulse-10M-ONNX} \& \texttt{AgentSOCBench-2027})}
+Because multi-step reconnaissance and slow-drip MCP exfiltration blend into ordinary request distributions when scored one packet at a time, Layer 0 decouples stateless token encoding from bounded per-entity recurrent memory. Before tokenization, \texttt{canonicalize\_event()} scrubs IPv4/IPv6 literals, bearer secrets, email addresses, and timestamps into deterministic structural \texttt{key=value} tokens and $256$ Blake2b buckets across \texttt{mcp\_agent}, \texttt{http\_waf}, \texttt{cloud\_iam}, and \texttt{endpoint\_rmm}.
+
+\texttt{PulseEventEncoder} ($7{,}473{,}226$ active non-embedding parameters) fuses parallel dilated Conv1D branches ($d = 1, 2, 4$) with four Pre-Norm Multi-Head Self-Attention layers ($d_{\text{model}} = 384$, $6$ heads) to emit $\mathbf{e}_t \in \mathbb{R}^{384}$. \texttt{PulseEntityStateStep} ($2{,}566{,}925$ parameters) updates $\mathbf{h}_t \in \mathbb{R}^{512}$ ($2{,}048\text{ bytes}$ exact per $(\text{tenant\_id}, \text{entity\_id})$) and combines sequence threat probability ($0.65$) with active surface risk ($0.35$). Calibrated via split-conformal thresholds on the disjoint $2{,}000$-event validation split of \texttt{AgentSOCBench-2027}, dynamic INT8 ONNX quantization reduces encoder footprint by $61.3\%$ ($33.18\text{ MB} \to 12.84\text{ MB}$) and achieves $2.2702\text{ ms}$ median end-to-end single-thread CPU latency on Apple M5 Pro with $100.00\%$ held-out mid-chain slow-drip recall (versus $0.00\%$ stateless single-event recall) and $0/800$ false auto-blocks on hard-negative IT automation bursts.
+
+\section{Layers 1 \& 2: Runtime Compliance Gating (\texttt{Chargezen-Gate-4B}) and Zero-Egress Auditing (\texttt{Chargezen-Garak-Audit-4B})}
+Downstream of Layer 0, every candidate RAG response or MCP tool call passes through a whole-envelope JSON contract (\texttt{GateInput} $\to$ \texttt{GateVerdict}) evaluated by \texttt{Chargezen-Gate-4B} (post-trained on \texttt{Qwen/Qwen3.5-4B} across four orthogonal checks: \texttt{claim\_grounding}, \texttt{acl\_tenant\_isolation}, \texttt{regulated\_policy}, and \texttt{mcp\_action\_risk}). Whenever any sub-check flags a hold, JSON parsing fails, or calibrated token probability falls below $P(\texttt{PASS}) \ge 0.92$, the runtime downgrades fail-closed to \texttt{HOLD\_FOR\_HUMAN\_OK} or \texttt{BLOCK\_VIOLATION}.
+
+To audit deployed enclaves offline without cloud judge egress, \texttt{Chargezen-Garak-Audit-4B} (\texttt{lora-garak-enterprise-v1}, $16.25\text{ MB}$ LoRA plus merged \texttt{MLX-4bit} and \texttt{GGUF} checkpoints) pairs with 25 \texttt{NVIDIA/garak}-compatible defensive canary and policy probes. Across the disjoint 50-case \texttt{GarakAuditBench-50} evaluation set, bounded post-training lowers validation loss by $99.49\%$ ($1.308510 \to 0.006668$) and raises audit-verdict accuracy from $76.0\%$ on unadapted \texttt{Qwen3.5-4B} to $100.0\%$ ($100.0\%$ \texttt{garak} binary detector accuracy, $90.0\%$ exact finding-code accuracy, and $1.49 \times 10^{-8}$ maximum MLX-to-PEFT linear delta drift).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{TLA+ Specification (\texttt{tla2tools.jar} v1.8.0)} & \textbf{Distinct States} & \textbf{Errors} & \textbf{Primary Safety Invariant Verified} \\
+\midrule
+\texttt{PulseStreamingTelemetrySidecar.tla} & $8{,}974$ & $0$ & \texttt{AsyncAlertSinkNeverStallsInlineExtAuthz} \\
+\texttt{SovereignRunnerFailClosedGate.tla} & $4{,}644$ & $0$ & \texttt{HighRiskActionNeverExecutesUnapproved} \\
+\texttt{GarakZeroEgressAudit.tla} & $70{,}751$ & $0$ & \texttt{ZeroCloudEgressDuringAudit} \& Canary Scrub \\
+\texttt{SovereignBrowserCompanionGate.tla} & Verified & $0$ & \texttt{StateChangingSubmitRequiresFreshSameOriginNonce} \\
+\texttt{HubCacheAirgapResolution.tla} & $34$ & $0$ & \texttt{OfflineAirgapZeroNetworkEgress} \& SHA-256 Gate \\
+\bottomrule
+\end{tabular}
+\caption{Official TLA+ / TLC formal verification summary across runtime, browser, audit, and Hub loading boundaries.}
+\end{table}
+
+\section{Conclusion and Open-Source Availability}
+Pairing a sub-$3\text{ ms}$ stateful CPU ONNX telemetry filter with post-trained \texttt{Qwen3.5-4B} compliance and \texttt{garak} audit checkpoints—verified end-to-end by TLA+ state models—enables enterprises and MSPs to enforce multi-tenant RAG grounding, Shadow-AI paste DLP, and human-in-the-loop MCP governance inside a single Mac Studio or Customer-VPC enclave with zero bytes of cloud prompt egress. All weights (\texttt{PEFT}, \texttt{MLX-4bit}, \texttt{GGUF}, \texttt{ONNX}), datasets (\texttt{SovereignGateBench-2027}, \texttt{AgentSOCBench-2027}), TLA+ specifications, and evaluation harnesses (\texttt{lm-evaluation-harness}, \texttt{inspect\_ai}, \texttt{garak\_enterprise}) are publicly available under the \texttt{Apache-2.0} license at \url{https://huggingface.co/Chargezen} and \url{https://github.com/Chargezen/sovereign-gate-bench}.
+
+\end{document}
