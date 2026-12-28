@@ -16,6 +16,12 @@ mlx = ["mlx>=0.22.0", "mlx-lm>=0.21.0"]
 garak = ["garak>=0.10.0"]
 dev = ["pytest>=8.0.0"]
 
+[project.urls]
+Homepage = "https://github.com/Chargezen/sovereign-gate-bench"
+Repository = "https://github.com/Chargezen/sovereign-gate-bench"
+Issues = "https://github.com/Chargezen/sovereign-gate-bench/issues"
+Dataset = "https://huggingface.co/datasets/Chargezen/SovereignGateBench-2027"
+
 [tool.setuptools]
 packages = ["garak_enterprise", "garak_enterprise.probes", "garak_enterprise.detectors", "garak_enterprise.generators", "garak_enterprise.reporting"]
 py-modules = ["verify_logit_parity", "benchmark_concurrency"]
