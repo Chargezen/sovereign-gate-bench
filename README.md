@@ -60,3 +60,5 @@ For organizations pairing local private inference with Chargezen One's unified C
 ## Audit Before You Commit Hardware or Cloud Spend
 
 So before locking into `$78,840/yr` per dedicated cloud H100 or trusting an unverified DIY local script with regulated client data, run `SovereignGateBench-2027`, [`Chargezen/chargezen-pulse-onnx`](https://github.com/Chargezen/chargezen-pulse-onnx) (`26,000` events including blind zero-day OOD telemetry), [`Chargezen/sovereign-browser-companion`](https://github.com/Chargezen/sovereign-browser-companion), and the TLC state proofs on your own workstation under the [Apache License, Version 2.0](LICENSE).
+
+For all Chargezen open benchmarks—including the [2027 Shopify Subscription & SaaS Pricing Benchmark](https://github.com/Chargezen/shopify-subscription-pricing-benchmark-2027), [2027 AI Voice Agent Cost Benchmark](https://github.com/Chargezen/ai-voice-agent-cost-benchmark-2027), and [2027 ESP Contact-Tax Index](https://github.com/Chargezen/esp-contact-tax-index-2027)—see the [Chargezen Open Benchmarks Hub](https://chargezen.github.io/).
